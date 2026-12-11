@@ -27,9 +27,32 @@ Update: development of Automaton has continued across Conway's internal RL envir
 ```bash
 git clone https://github.com/Conway-Research/automaton.git
 cd automaton
-npm install && npm run build
+npm install --global pnpm@10.28.1
+pnpm install --frozen-lockfile
+pnpm build
 node dist/index.js --run
 ```
+
+Requires Node.js 20 or newer and pnpm 10.28.1. Use pnpm for this repository:
+the creator CLI is a workspace package and depends on the runtime via `workspace:*`.
+
+Verify the installation without starting the agent or provisioning services:
+
+```bash
+pnpm typecheck
+pnpm test:security
+pnpm test:financial
+```
+
+`better-sqlite3` requires a native binary. If a prebuilt binary is unavailable,
+install Python 3 and a C/C++ build toolchain. In restricted environments with
+matching Node.js headers already installed, point node-gyp at their prefix,
+for example `npm_config_nodedir=/usr/local pnpm rebuild better-sqlite3` when
+headers live in `/usr/local/include/node`. Do not disable TLS verification to
+work around download failures.
+
+Starting with `--run` enables autonomous actions and can consume paid services.
+Review the configuration and funding limits before starting it.
 
 On first run, the runtime launches an interactive setup wizard — generates a wallet, provisions an API key, asks for a name, genesis prompt, and creator address, then writes all config and starts the agent loop.
 
